@@ -1,0 +1,42 @@
+{% extends "catalog/base.html" %}
+{% block title %}Import a vendor feed{% endblock %}
+{% block content %}
+<h1>Import a sample vendor feed</h1>
+<p class="lede">Choose a bundled sample feed or upload a CSV with the same
+columns. Valid rows are validated, normalized, and applied by timestamp.
+Every row gets an outcome you can inspect afterwards.</p>
+
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <div class="field">
+    <label for="source">Bundled sample feed</label>
+    <select id="source" name="source">
+      <option value="">— choose a feed, or upload below —</option>
+      {% for key, feed in feeds %}<option value="{{ key }}">{{ feed.0 }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="feed_file">Or upload a CSV vendor feed</label>
+    <input type="file" id="feed_file" name="feed_file" accept=".csv,text/csv">
+  </div>
+  <button class="primary" type="submit">Start import</button>
+</form>
+
+<h2>Assumed feed mapping (prototype assumption)</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">CSV column</th><th scope="col">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>vendor_code</code></td><td>Seeded sample vendor (NORTHWIND or LAKEWOOD)</td></tr>
+    <tr><td><code>vendor_sku</code></td><td>Vendor product identifier; unique per vendor</td></tr>
+    <tr><td><code>name</code></td><td>Product name</td></tr>
+    <tr><td><code>quantity</code></td><td>Available quantity; integer, zero or more</td></tr>
+    <tr><td><code>updated_at</code></td><td>ISO 8601 timestamp with UTC offset</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Freshness (prototype assumption): a product is <strong>Stale</strong> when it is
+{{ threshold_label }}. Sample clock{% if clock %}: current as of {{ clock|date:"Y-m-d H:i T" }}{% else %}: no dated products yet{% endif %}.</p>
+{% endblock %}

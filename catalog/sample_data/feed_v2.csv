@@ -1,0 +1,7 @@
+vendor_code,vendor_sku,name,quantity,updated_at
+NORTHWIND,NB-100,Oak Dining Table,9,2025-03-15T09:00:00+01:00
+NORTHWIND,NB-200,Walnut Sideboard Deluxe,0,2025-03-15T10:00:00+01:00
+LAKEWOOD,LW-500,Pine Coffee Table,7,2025-03-13T08:00:00+01:00
+NORTHWIND,NB-700,Ash Desk,1,2025-03-01T09:00:00+01:00
+LAKEWOOD,LW-600,New Velvet Armchair,5,2025-03-15T11:00:00+01:00
+LAKEWOOD,LW-LEGACY-01,Sample legacy oak side table (seeded),2,2025-03-15T12:00:00+01:00

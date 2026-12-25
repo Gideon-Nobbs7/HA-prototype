@@ -1,0 +1,36 @@
+{% extends "catalog/base.html" %}
+{% block title %}{{ product.vendor_sku }}{% endblock %}
+{% block content %}
+<h1>{{ product.name }}</h1>
+<p>{{ product.vendor.code }} · SKU <code>{{ product.vendor_sku }}</code> ·
+Quantity {{ product.quantity }} ·
+Last updated {% if product.updated_at %}{{ product.updated_at|date:"Y-m-d H:i T" }}{% else %}— none —{% endif %} ·
+<span class="badge badge-fresh-{{ product.freshness }}">{{ product.freshness|title }}</span></p>
+<p>Freshness threshold: {{ threshold_label }}.</p>
+
+<h2>Reconciliation</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr>
+    <th scope="col">Import run</th><th scope="col">Row</th><th scope="col">Outcome</th>
+    <th scope="col">Prior → imported name</th><th scope="col">Prior → imported quantity</th>
+    <th scope="col">Prior → imported updated</th><th scope="col">Reason</th>
+  </tr></thead>
+  <tbody>
+  {% for o in timeline %}
+    <tr>
+      <td>{{ o.run.source }}</td><td>{{ o.row_number }}</td>
+      <td><span class="badge badge-{{ o.outcome }}">{{ o.get_outcome_display }}</span></td>
+      <td>{{ o.prior_name|default:"—" }} → {{ o.imported_name|default:"—" }}</td>
+      <td>{{ o.prior_quantity|default:"—" }} → {{ o.imported_quantity|default:"—" }}</td>
+      <td>{{ o.prior_updated_at|date:"Y-m-d H:i T"|default:"—" }} → {{ o.imported_updated_at|date:"Y-m-d H:i T"|default:"—" }}</td>
+      <td>{% if o.reason_code %}<code>{{ o.reason_code }}</code> — {{ o.reason_detail }}{% endif %}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="7">No import outcomes for this product yet (seeded sample state).</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p><a href="{% url 'catalog' %}">Back to sample catalog</a></p>
+{% endblock %}

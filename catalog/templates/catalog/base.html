@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Vendor import prototype{% endblock %} — HedgeApple sample</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'catalog/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="wordmark">Hedge<span class="apple">Apple</span></p>
+      <p class="tagline">Vendor import &amp; inventory reconciliation prototype</p>
+    </div>
+    <span class="badge badge-sample">Illustrative prototype — sample data only</span>
+    <nav aria-label="Prototype">
+      <a href="{% url 'import-page' %}" {% if request.path == "/" %}aria-current="page"{% endif %}>Import a feed</a>
+      <a href="{% url 'catalog' %}" {% if request.path == "/catalog/" %}aria-current="page"{% endif %}>Sample catalog</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <p>Synthetic demonstration data. Not HedgeApple's real catalog, vendors, or metrics.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{% extends "catalog/base.html" %}
+{% block title %}Import result{% endblock %}
+{% block content %}
+<h1>Import result</h1>
+<p>{{ run.source }} · {{ run.total_rows }} row(s) · processed {{ run.created_at|date:"Y-m-d H:i T" }}</p>
+
+<div class="table-wrap">
+<table aria-label="Import summary">
+  <thead><tr><th scope="col">Accepted</th><th scope="col">Created</th><th scope="col">Updated</th><th scope="col">Unchanged</th><th scope="col">Rejected</th><th scope="col">Conflict</th></tr></thead>
+  <tbody><tr>
+    <td>{{ counts.accepted }}</td><td>{{ counts.created }}</td><td>{{ counts.updated }}</td>
+    <td>{{ counts.unchanged }}</td><td>{{ counts.rejected }}</td><td>{{ counts.conflict }}</td>
+  </tr></tbody>
+</table>
+</div>
+
+<p><a href="{% url 'import-export' run.pk %}">Download reconciliation CSV</a></p>
+
+<form method="get" class="filters">
+  <label for="outcome">Outcome</label>
+  <select id="outcome" name="outcome">
+    <option value="">All outcomes</option>
+    {% for value, label in outcome_choices %}
+      <option value="{{ value }}" {% if outcome_filter == value %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Filter</button>
+</form>
+
+<div class="table-wrap">
+<table>
+  <thead><tr>
+    <th scope="col">Row</th><th scope="col">Vendor</th><th scope="col">Vendor SKU</th>
+    <th scope="col">Outcome</th><th scope="col">Reason</th>
+    <th scope="col">Prior → imported quantity</th><th scope="col">Prior → imported updated</th>
+  </tr></thead>
+  <tbody>
+  {% for o in outcomes %}
+    <tr>
+      <td>{{ o.row_number }}</td><td>{{ o.vendor_code }}</td><td>{{ o.vendor_sku }}</td>
+      <td><span class="badge badge-{{ o.outcome }}">{{ o.get_outcome_display }}</span></td>
+      <td>{% if o.reason_code %}<code>{{ o.reason_code }}</code> — {{ o.reason_detail }}{% endif %}</td>
+      <td>{{ o.prior_quantity|default:"—" }} → {{ o.imported_quantity|default:"—" }}</td>
+      <td>{{ o.prior_updated_at|date:"Y-m-d H:i T"|default:"—" }} → {{ o.imported_updated_at|date:"Y-m-d H:i T"|default:"—" }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="7">No record outcomes match this filter.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p><a href="{% url 'catalog' %}">View the sample catalog</a></p>
+{% endblock %}
